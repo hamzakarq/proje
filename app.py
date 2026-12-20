@@ -14,7 +14,10 @@ from ocr_okuyucu import (
     besin_tutarlilik_kontrolu,
     gorselden_analiz_et,
 )
-from claude_okuyucu import gorselden_analiz_et_claude
+try:
+    from claude_okuyucu import gorselden_analiz_et_claude
+except Exception:
+    gorselden_analiz_et_claude = None
 from ozellik_cikarici import (
     BESIN_KARSILASTIRMA,
     GIRDILER,
@@ -55,6 +58,8 @@ def etiketi_analiz_et(kaynak, motor: str, api_anahtari: str) -> dict:
     """Seçilen OCR motoruyla etiketi okur; hata olursa arayüzde gösterip durur."""
     try:
         if motor.startswith("Claude"):
+            if gorselden_analiz_et_claude is None:
+                raise RuntimeError("claude_okuyucu modülü bulunamadı")
             return gorselden_analiz_et_claude(kaynak, api_anahtari)
         okuyucu, onarici = ocr_ve_sozluk_yukle()
         return gorselden_analiz_et(kaynak, okuyucu, onarici)

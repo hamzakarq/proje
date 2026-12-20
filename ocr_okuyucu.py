@@ -1,6 +1,7 @@
 from collections import Counter
 from difflib import SequenceMatcher
 from pathlib import Path
+import os
 import re
 from typing import Dict, List, Optional, Tuple
 import cv2
@@ -67,6 +68,12 @@ class GidaKelimeOnarici:
         cevir = str.maketrans("çğıöşü", "cgiosu")
         return _tr_lower(kelime).translate(cevir)
 
+    @staticmethod
+    def _yuzde_bozulmasi_temizle(jeton: str) -> str:
+        temiz = re.sub(r"%\s*[^\w\s]\s*(\d{1,3})", r"%\1", jeton)
+        temiz = re.sub(r"[\(\{\[]\s*(\d{1,6})\s*[\)\}\]]", r"\1", temiz)
+        return temiz
+
     def kelime_tahmin_et(self, ham_kelime: str) -> str:
         temiz = _tr_lower(ham_kelime)
         if len(temiz) < 4 or temiz in self.sozluk:
@@ -81,20 +88,26 @@ class GidaKelimeOnarici:
         temiz_sade = self._turkce_sadelestir(aday_norm)
 
         for sozluk_kelimesi, frekans in self.sozluk.items():
-            if frekans < 4 or abs(len(sozluk_kelimesi) - len(aday_norm)) > 1:
+            if frekans < 4 or abs(len(sozluk_kelimesi) - len(aday_norm)) > 2:
                 continue
-            if sozluk_kelimesi[0] != aday_norm[0] and sozluk_kelimesi[-1] != aday_norm[-1]:
+            if not aday_norm or self._turkce_sadelestir(sozluk_kelimesi)[0] != self._turkce_sadelestir(aday_norm)[0]:
                 continue
-
             ham_benzerlik = SequenceMatcher(None, aday_norm, sozluk_kelimesi).ratio()
             sade_benzerlik = SequenceMatcher(None, temiz_sade, self._turkce_sadelestir(sozluk_kelimesi)).ratio()
             skor = max(ham_benzerlik, sade_benzerlik * 0.96)
 
-            if skor > en_yuksek_skor:
+            on_ek = os.path.commonprefix([temiz_sade, self._turkce_sadelestir(sozluk_kelimesi)])
+            if len(on_ek) >= len(aday_norm) - 1 and len(sozluk_kelimesi) > len(aday_norm):
+                skor = max(skor, 0.96)
+
+            fark = abs(len(sozluk_kelimesi) - len(aday_norm))
+            esik = {0: 0.74, 1: 0.80, 2: 0.90}.get(fark, 1.0)
+
+            if skor >= esik and skor > en_yuksek_skor:
                 en_yuksek_skor = skor
                 en_iyi_kelime = sozluk_kelimesi
 
-        if en_iyi_kelime and en_yuksek_skor >= 0.78:
+        if en_iyi_kelime:
             return en_iyi_kelime if ham_kelime.islower() else _tr_buyuk_ilk(en_iyi_kelime)
 
         return ham_kelime
@@ -104,15 +117,25 @@ class GidaKelimeOnarici:
 
         def degistir(eslesme):
             orijinal = eslesme.group(0)
+            temizlenen = self._yuzde_bozulmasi_temizle(orijinal)
+            if temizlenen != orijinal:
+                duzeltmeler.append((orijinal, temizlenen))
+                return temizlenen
             rakam_sayisi = sum(c.isdigit() for c in orijinal)
             if rakam_sayisi * 2 >= len(orijinal) or re.fullmatch(r"[eE]\d{3,4}[a-zA-Z]?", orijinal):
-                return orijinal  # miktar, yıl, E-kodu gibi tokenlara dokunma
+                return orijinal
             yeni = self.kelime_tahmin_et(orijinal)
             if _tr_lower(yeni) != _tr_lower(orijinal):
                 duzeltmeler.append((orijinal, yeni))
             return yeni
 
         onarilmis_metin = re.sub(r"[A-Za-zÇĞİÖŞÜçğıöşü0-9]{4,}", degistir, metin)
+
+        onceki = onarilmis_metin
+        onarilmis_metin = re.sub(r"%\s*[^\w\s]\s*(\d{1,3})", r"%\1", onarilmis_metin)
+        onarilmis_metin = re.sub(r"[\(\{\[]\s*(\d{1,6})\s*[\)\}\]]", r"\1", onarilmis_metin)
+        if onarilmis_metin != onceki:
+            duzeltmeler.append((onceki, onarilmis_metin))
         return onarilmis_metin, duzeltmeler
 
 
@@ -142,16 +165,52 @@ def gorselden_barkod_oku(rgb_img: np.ndarray) -> Optional[str]:
     return None
 
 
-def goruntuyu_isle_ve_adaylari_uret(goruntu_kaynagi) -> Tuple[np.ndarray, Dict[str, np.ndarray]]:
+def _gorsel_dosya_adi(kaynak) -> str:
+    """Kaynaktan (dosya yolu ya da dosya nesnesi) güvenli bir temel dosya adı üretir."""
+    ad = None
+    try:
+        ad = getattr(kaynak, "name", None)
+    except Exception:
+        ad = None
+    if not ad:
+        ad = str(kaynak)
+    ad = Path(str(ad)).stem
+    return re.sub(r"[^A-Za-z0-9._-]", "_", ad) or "goruntu"
+
+
+def _debug_gorsel_yaz(dizin: Path, dosya_adi: str, img: np.ndarray) -> None:
+    """Tek bir işleme aşama görüntüsünü PNG olarak yazar."""
+    try:
+        hedef = dizin / f"{dosya_adi}.png"
+        if img.ndim == 3:
+            img = cv2.cvtColor(img, cv2.COLOR_RGB2BGR)
+        cv2.imwrite(str(hedef), img)
+    except Exception:
+        pass
+
+
+def _debug_gorselleri_kaydet(
+    dizin: Path, temel_ad: str, rgb: np.ndarray, adaylar: Dict[str, np.ndarray]
+) -> None:
+    """İşleme aşamalarındaki aday görselleri debug_outputs/ klasörüne yazar."""
+    try:
+        dizin.mkdir(parents=True, exist_ok=True)
+    except Exception:
+        return
+    _debug_gorsel_yaz(dizin, f"{temel_ad}_00_orijinal_rgb", rgb)
+    for sira, (adi, img) in enumerate(adaylar.items(), start=1):
+        temiz_adi = re.sub(r"[^A-Za-z0-9._-]", "_", adi)
+        _debug_gorsel_yaz(dizin, f"{temel_ad}_{sira:02d}_{temiz_adi}", img)
+
+
+def goruntuyu_isle_ve_adaylari_uret(
+    goruntu_kaynagi, debug_dizin: Optional[Path] = None
+) -> Tuple[np.ndarray, Dict[str, np.ndarray]]:
     pil_img = Image.open(goruntu_kaynagi)
     pil_img = ImageOps.exif_transpose(pil_img).convert("RGB")
     rgb = np.array(pil_img)
 
     boy, en = rgb.shape[:2]
-    olcek = max(1.0, 1600.0 / float(en), 850.0 / float(boy))
-    olcek = min(olcek, 2.8)
-    if olcek > 1.05:
-        rgb = cv2.resize(rgb, (int(en * olcek), int(boy * olcek)), interpolation=cv2.INTER_CUBIC)
 
     # AŞAMA 1: Keskinleştirilmiş Orijinal
     bulanik_rgb = cv2.GaussianBlur(rgb, (0, 0), 1.5)
@@ -186,11 +245,18 @@ def goruntuyu_isle_ve_adaylari_uret(goruntu_kaynagi) -> Tuple[np.ndarray, Dict[s
     asama4_kanal = cv2.addWeighted(kanal_clahe, 1.5, kanal_bulanik, -0.5, 0)
 
     adaylar = {
+        "0. Tam-Genlik-Gri": cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY),
         "1. Orijinal + Keskinleştirme": asama1_keskin,
         "2. LAB-CLAHE Kontrast & Polarite": asama2_clahe,
         "3. Adaptif Siyah-Beyaz Eşikleme": asama3_ikili,
         "4. En Kontrastlı Renk Kanalı": asama4_kanal
     }
+
+    if debug_dizin is not None:
+        _debug_gorselleri_kaydet(
+            debug_dizin, _gorsel_dosya_adi(goruntu_kaynagi), rgb, adaylar
+        )
+
     return rgb, adaylar
 
 
@@ -673,7 +739,9 @@ def gorselden_analiz_et(
     okuyucu,
     kelime_onarici: Optional[GidaKelimeOnarici] = None
 ) -> dict:
-    rgb, aday_gorseller = goruntuyu_isle_ve_adaylari_uret(goruntu_kaynagi)
+    rgb, aday_gorseller = goruntuyu_isle_ve_adaylari_uret(
+        goruntu_kaynagi, debug_dizin=Path("debug_outputs")
+    )
     tespit_barkod = gorselden_barkod_oku(rgb)
 
     ocr_ayarlari = {
@@ -700,20 +768,10 @@ def gorselden_analiz_et(
             secilen_asama = asama_adi
             secilen_aday_adi = asama_adi
 
-    # SATIR BÖLÜTLEMELİ GEÇİŞ: sıkışık satırlarda CRAFT satırları birleştirirse kendi satır bulucumuz devreye girer
-    for aday_adi in ("4. En Kontrastlı Renk Kanalı", "2. LAB-CLAHE Kontrast & Polarite"):
-        seg_sonuc = _bolutlemeli_ocr(okuyucu, aday_gorseller[aday_adi])
-        if seg_sonuc:
-            seg_puan = _gecis_puani(seg_sonuc, kelime_onarici)
-            if seg_puan > en_yuksek_puan:
-                en_yuksek_puan = seg_puan
-                en_iyi_sonuc = seg_sonuc
-                secilen_aday_adi = aday_adi
-                secilen_asama = f"{aday_adi} + Satır Bölütlemeli OCR"
-
     # İKİNCİ GEÇİŞ: yazı küçükse seçilen aday büyütülüp karolara bölünerek yeniden okunur
     secilen_gorsel = aday_gorseller[secilen_aday_adi]
     medyan_h = _kutu_yuksekligi_medyan(en_iyi_sonuc)
+    en_iyi_sonuc = _kopyalari_ele(en_iyi_sonuc)
     faktor = 2.0 if medyan_h <= 0 else float(np.clip(32.0 / medyan_h, 1.0, 3.0))
     faktor = max(1.0, min(faktor, 6000.0 / float(max(secilen_gorsel.shape[:2]))))
     if faktor >= 1.15 or max(secilen_gorsel.shape[:2]) * faktor > 1800:

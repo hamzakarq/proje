@@ -1,0 +1,422 @@
+{
+  "_meta": {
+    "description": "Sentetik stres-test ve regresyon doğrulama seti (12 görsel). Gerçek telefon fotoğrafları eklendiğinde synthetic=false olarak aynı listeye eklenebilir.",
+    "created_at": "2026-12-20",
+    "nutrition_keys": [
+      "seker_100g",
+      "doymus_yag_100g",
+      "toplam_yag_100g",
+      "karbonhidrat_100g",
+      "tuz_100g",
+      "sodyum_100g",
+      "protein_100g",
+      "lif_100g"
+    ],
+    "warning": "Bu görseller sentetiktir. OCR boru hattı hata ayıklama, 100g vs porsiyon ayrımı, None yönetimi ve regresyon testi içindir; nihai saha doğrulaması için gerçek market fotoğrafları eklenmelidir."
+  },
+  "samples": [
+    {
+      "id": "S01",
+      "filename": "01_tr_icindekiler_temiz.png",
+      "category": "icindekiler",
+      "difficulty": "kolay",
+      "synthetic": true,
+      "expected_text": "KAKAOLU BİSKÜVİ İçindekiler: Buğday unu (%54), şeker, bitkisel yağlar (palm, ayçiçek), yağsız süttozu (%6,5), kakao tozu (%4,2), kabartıcılar (sodyum hidrojen karbonat, amonyum hidrojen karbonat), tuz, emülgatör (soya lesitini), aroma vericiler. Eser miktarda fındık, yer fıstığı ve yumurta içerebilir.",
+      "expected_keywords": [
+        "buğday unu",
+        "%54",
+        "şeker",
+        "palm",
+        "ayçiçek",
+        "süttozu",
+        "%6,5",
+        "kakao tozu",
+        "%4,2",
+        "tuz",
+        "soya lesitini",
+        "fındık",
+        "yer fıstığı",
+        "yumurta"
+      ],
+      "expected_nutrition_100g": {
+        "seker_100g": null,
+        "doymus_yag_100g": null,
+        "toplam_yag_100g": null,
+        "karbonhidrat_100g": null,
+        "tuz_100g": null,
+        "sodyum_100g": null,
+        "protein_100g": null,
+        "lif_100g": null
+      },
+      "expected_portion_trap_values": null,
+      "expected_barcode": null,
+      "notes": "Temiz Türkçe taban çizgisi (baseline); besin tablosu ve barkod yok."
+    },
+    {
+      "id": "S02",
+      "filename": "02_tr_en_ikidil_yatay.png",
+      "category": "icindekiler_ikidil",
+      "difficulty": "orta",
+      "synthetic": true,
+      "expected_text": "Sütlü Çikolata (%35) Kaplamalı Fındık Kremalı (%28) Gofret. İçindekiler: Şeker, tam yağlı süttozu, kakao yağı, bitkisel yağ (palm), buğday unu, fındık püresi (%4,1), yağı azaltılmış kakao tozu (%2,8), nişasta, yağsız süttozu, emülgatörler (amonyum fosfatitler, soya lesitini, poligliserol polirisinoleat), tuz, aroma vericiler, yumurta akı tozu. Eser miktarda yer fıstığı ve sert kabuklu meyveler içerebilir. Milk Chocolate (35%) Coated Wafer with Hazelnut Cream (28%). Ingredients: Sugar, whole milk powder, cocoa butter, vegetable fat (palm), wheat flour, hazelnut puree (4.1%), fat reduced cocoa powder (2.8%), starch, skimmed milk powder, emulsifiers (ammonium phosphatides, soy lecithin, polyglycerol polyricinoleate), salt, flavourings, egg white powder. May contain traces of peanut and tree nuts.",
+      "expected_keywords": [
+        "%35",
+        "%28",
+        "şeker",
+        "süttozu",
+        "palm",
+        "buğday unu",
+        "fındık püresi",
+        "%4,1",
+        "kakao tozu",
+        "%2,8",
+        "amonyum fosfatitler",
+        "soya lesitini",
+        "poligliserol polirisinoleat",
+        "tuz",
+        "yumurta akı tozu",
+        "yer fıstığı",
+        "soy lecithin"
+      ],
+      "expected_nutrition_100g": {
+        "seker_100g": null,
+        "doymus_yag_100g": null,
+        "toplam_yag_100g": null,
+        "karbonhidrat_100g": null,
+        "tuz_100g": null,
+        "sodyum_100g": null,
+        "protein_100g": null,
+        "lif_100g": null
+      },
+      "expected_portion_trap_values": null,
+      "expected_barcode": null,
+      "notes": "Geniş yatay oran + TR/EN geçiş + uzun emülgatör adları (satır bölütleme/çiftleme regresyon testi)."
+    },
+    {
+      "id": "S03",
+      "filename": "03_parlak_yansima_golge.png",
+      "category": "icindekiler_zor",
+      "difficulty": "zor",
+      "synthetic": true,
+      "expected_text": "MEYVE AROMALI GAZLI İÇECEK İçindekiler: Su, şeker, glikoz-fruktoz şurubu, karbondioksit, asitlik düzenleyiciler (sitrik asit, sodyum sitrat), doğal aroma vericiler, koruyucular (potasyum sorbat, sodyum benzoat), tatlandırıcılar (asesülfam K, aspartam), renklendirici (beta karoten). Fenilalanin kaynağı içerir.",
+      "expected_keywords": [
+        "şeker",
+        "glikoz-fruktoz şurubu",
+        "sitrik asit",
+        "potasyum sorbat",
+        "sodyum benzoat",
+        "asesülfam k",
+        "aspartam",
+        "beta karoten",
+        "fenilalanin"
+      ],
+      "expected_nutrition_100g": {
+        "seker_100g": null,
+        "doymus_yag_100g": null,
+        "toplam_yag_100g": null,
+        "karbonhidrat_100g": null,
+        "tuz_100g": null,
+        "sodyum_100g": null,
+        "protein_100g": null,
+        "lif_100g": null
+      },
+      "expected_portion_trap_values": null,
+      "expected_barcode": null,
+      "notes": "Parlak ambalaj yansıması ve çapraz gölge (LAB-CLAHE benzeri ön işleme testi)."
+    },
+    {
+      "id": "S04",
+      "filename": "04_perspektif_egik.png",
+      "category": "icindekiler_zor",
+      "difficulty": "zor",
+      "synthetic": true,
+      "expected_text": "BAHARATLI PATATES CİPSİ İçindekiler: Patates (%64), bitkisel yağlar (ayçiçek, kanola), tuz (%1,8), peynir altı suyu tozu, aroma artırıcı (monosodyum glutamat), soğan tozu, sarımsak tozu, renklendirici (paprika ekstraktı). Süt ürünü içerir.",
+      "expected_keywords": [
+        "patates",
+        "%64",
+        "ayçiçek",
+        "kanola",
+        "tuz",
+        "%1,8",
+        "peynir altı suyu tozu",
+        "monosodyum glutamat",
+        "paprika ekstraktı",
+        "süt ürünü"
+      ],
+      "expected_nutrition_100g": {
+        "seker_100g": null,
+        "doymus_yag_100g": null,
+        "toplam_yag_100g": null,
+        "karbonhidrat_100g": null,
+        "tuz_100g": null,
+        "sodyum_100g": null,
+        "protein_100g": null,
+        "lif_100g": null
+      },
+      "expected_portion_trap_values": null,
+      "expected_barcode": null,
+      "notes": "Perspektif eğim + 4.5° dönüklük."
+    },
+    {
+      "id": "S05",
+      "filename": "05_bulanik_gurultulu.jpg",
+      "category": "icindekiler_zor",
+      "difficulty": "zor",
+      "synthetic": true,
+      "expected_text": "TAM BUĞDAYLI GEVREK İçindekiler: Tam buğday unu (%68), şeker, yulaf ezmesi (%12), ayçiçek yağı, inülin, yağsız süttozu, malt ekstraktı (arpa), tuz, kabartıcı (sodyum bikarbonat), antioksidan (tokoferolce zengin ekstrakt). Gluten ve süt içerir.",
+      "expected_keywords": [
+        "tam buğday unu",
+        "%68",
+        "şeker",
+        "yulaf ezmesi",
+        "%12",
+        "ayçiçek yağı",
+        "inülin",
+        "süttozu",
+        "tuz",
+        "gluten",
+        "süt"
+      ],
+      "expected_nutrition_100g": {
+        "seker_100g": null,
+        "doymus_yag_100g": null,
+        "toplam_yag_100g": null,
+        "karbonhidrat_100g": null,
+        "tuz_100g": null,
+        "sodyum_100g": null,
+        "protein_100g": null,
+        "lif_100g": null
+      },
+      "expected_portion_trap_values": null,
+      "expected_barcode": null,
+      "notes": "Bulanıklık + gürültü + düşük kaliteli JPEG sıkıştırması (elde titreşimli telefon çekimi)."
+    },
+    {
+      "id": "S06",
+      "filename": "06_koyu_arka_plan_ters.png",
+      "category": "icindekiler_polarite",
+      "difficulty": "orta",
+      "synthetic": true,
+      "expected_text": "BİTTER ÇİKOLATA %70 KAKAO İçindekiler: Kakao kitlesi, şeker, kakao yağı, yağsız kakao tozu, emülgatör (soya lesitini), doğal vanilya aroma vericisi. Kakao kuru maddesi en az %70'tir. Eser miktarda süt ve fındık içerebilir.",
+      "expected_keywords": [
+        "kakao kitlesi",
+        "şeker",
+        "kakao yağı",
+        "soya lesitini",
+        "vanilya",
+        "%70",
+        "süt",
+        "fındık"
+      ],
+      "expected_nutrition_100g": {
+        "seker_100g": null,
+        "doymus_yag_100g": null,
+        "toplam_yag_100g": null,
+        "karbonhidrat_100g": null,
+        "tuz_100g": null,
+        "sodyum_100g": null,
+        "protein_100g": null,
+        "lif_100g": null
+      },
+      "expected_portion_trap_values": null,
+      "expected_barcode": null,
+      "notes": "Ters polarite: koyu arka plan üzerinde açık renk yazı."
+    },
+    {
+      "id": "S07",
+      "filename": "07_besin_100g_temiz.png",
+      "category": "besin_tablosu",
+      "difficulty": "kolay",
+      "synthetic": true,
+      "expected_text": "BESİN ÖGELERİ 100 g için Enerji (kJ / kcal) 2180 / 521 Yağ (g) 28,4 Doymuş yağ (g) 15,2 Karbonhidrat (g) 58,6 Şekerler (g) 34,5 Lif (g) 3,2 Protein (g) 6,8 Tuz (g) 0,45",
+      "expected_keywords": [
+        "enerji",
+        "521",
+        "yağ",
+        "28,4",
+        "doymuş yağ",
+        "15,2",
+        "karbonhidrat",
+        "58,6",
+        "şekerler",
+        "34,5",
+        "lif",
+        "3,2",
+        "protein",
+        "6,8",
+        "tuz",
+        "0,45"
+      ],
+      "expected_nutrition_100g": {
+        "seker_100g": 34.5,
+        "doymus_yag_100g": 15.2,
+        "toplam_yag_100g": 28.4,
+        "karbonhidrat_100g": 58.6,
+        "tuz_100g": 0.45,
+        "sodyum_100g": null,
+        "protein_100g": 6.8,
+        "lif_100g": 3.2
+      },
+      "expected_portion_trap_values": null,
+      "expected_barcode": null,
+      "notes": "Temiz 100 g besin tablosu; sodyum satırı YOK (sodyum_100g None kalmalı veya dönüştürülüyorsa açıkça belgelenmeli)."
+    },
+    {
+      "id": "S08",
+      "filename": "08_besin_100g_vs_porsiyon.png",
+      "category": "besin_tablosu_porsiyon",
+      "difficulty": "orta",
+      "synthetic": true,
+      "expected_text": "ENERJİ VE BESİN ÖGELERİ Besin Ögesi 100 g 1 Porsiyon (30 g) %RA* (30 g) Enerji (kJ / kcal) 2010 / 480 603 / 144 7 Yağ (g) 22,0 6,6 9 Doymuş yağ (g) 9,8 2,9 15 Karbonhidrat (g) 62,4 18,7 7 Şekerler (g) 29,6 8,9 10 Lif (g) 4,1 1,2 - Protein (g) 7,5 2,3 5 Tuz (g) 1,15 0,35 6",
+      "expected_keywords": [
+        "100 g",
+        "porsiyon",
+        "30 g",
+        "22,0",
+        "9,8",
+        "62,4",
+        "29,6",
+        "4,1",
+        "7,5",
+        "1,15"
+      ],
+      "expected_nutrition_100g": {
+        "seker_100g": 29.6,
+        "doymus_yag_100g": 9.8,
+        "toplam_yag_100g": 22.0,
+        "karbonhidrat_100g": 62.4,
+        "tuz_100g": 1.15,
+        "sodyum_100g": null,
+        "protein_100g": 7.5,
+        "lif_100g": 4.1
+      },
+      "expected_portion_trap_values": {
+        "seker_100g": 8.9,
+        "doymus_yag_100g": 2.9,
+        "toplam_yag_100g": 6.6,
+        "karbonhidrat_100g": 18.7,
+        "tuz_100g": 0.35,
+        "protein_100g": 2.3,
+        "lif_100g": 1.2
+      },
+      "expected_barcode": null,
+      "notes": "KRİTİK ML TUZAĞI: 100 g yerine porsiyon (30 g) sütununu okursa risk skoru ~3 kat düşük çıkar!"
+    },
+    {
+      "id": "S09",
+      "filename": "09_besin_sodyum_egik.png",
+      "category": "besin_tablosu_sodyum",
+      "difficulty": "zor",
+      "synthetic": true,
+      "expected_text": "BESİN DEĞERLERİ (100 g) Öge 100 g Enerji (kcal) 395 Toplam Yağ (g) 14,8 Doymuş Yağ (g) 4,6 Karbonhidrat (g) 55,2 Şeker (g) 12,4 Lif (g) 5,5 Protein (g) 9,3 Sodyum (mg) 480",
+      "expected_keywords": [
+        "395",
+        "14,8",
+        "4,6",
+        "55,2",
+        "12,4",
+        "5,5",
+        "9,3",
+        "sodyum",
+        "480"
+      ],
+      "expected_nutrition_100g": {
+        "seker_100g": 12.4,
+        "doymus_yag_100g": 4.6,
+        "toplam_yag_100g": 14.8,
+        "karbonhidrat_100g": 55.2,
+        "tuz_100g": null,
+        "sodyum_100g": 480.0,
+        "protein_100g": 9.3,
+        "lif_100g": 5.5
+      },
+      "expected_portion_trap_values": null,
+      "expected_barcode": null,
+      "notes": "Eğik besin tablosu; Tuz yerine Sodyum (mg) içeriyor (birim hatası: 480 mg'ı 480 g zannetme testi!)."
+    },
+    {
+      "id": "S10",
+      "filename": "10_barkod_ean13_temiz.png",
+      "category": "barkod",
+      "difficulty": "kolay",
+      "synthetic": true,
+      "expected_text": "8690504012344",
+      "expected_keywords": [
+        "8690504012344"
+      ],
+      "expected_nutrition_100g": {
+        "seker_100g": null,
+        "doymus_yag_100g": null,
+        "toplam_yag_100g": null,
+        "karbonhidrat_100g": null,
+        "tuz_100g": null,
+        "sodyum_100g": null,
+        "protein_100g": null,
+        "lif_100g": null
+      },
+      "expected_portion_trap_values": null,
+      "expected_barcode": "8690504012344",
+      "notes": "Matematiksel olarak geçerli EAN-13 barkod (869 TR öneki, GS1 kontrol basamağı doğrulandı)."
+    },
+    {
+      "id": "S11",
+      "filename": "11_barkod_ean13_acili_parlak.jpg",
+      "category": "barkod_zor",
+      "difficulty": "zor",
+      "synthetic": true,
+      "expected_text": "8690632098760",
+      "expected_keywords": [
+        "8690632098760"
+      ],
+      "expected_nutrition_100g": {
+        "seker_100g": null,
+        "doymus_yag_100g": null,
+        "toplam_yag_100g": null,
+        "karbonhidrat_100g": null,
+        "tuz_100g": null,
+        "sodyum_100g": null,
+        "protein_100g": null,
+        "lif_100g": null
+      },
+      "expected_portion_trap_values": null,
+      "expected_barcode": "8690632098760",
+      "notes": "Açılı (-6°), perspektifli ve parlamalı geçerli EAN-13 barkod."
+    },
+    {
+      "id": "S12",
+      "filename": "12_sadece_icindekiler_ekodlu.png",
+      "category": "icindekiler_ekod",
+      "difficulty": "orta",
+      "synthetic": true,
+      "expected_text": "İçindekiler: Glikoz şurubu, şeker, buğday unu, hidrojenize bitkisel yağ (palm çekirdeği), nem verici (gliserol), emülgatörler (E471, E322 soya lesitini, E476), asitlik düzenleyici (E330), aroma artırıcı (E621), koruyucu (E202), tuz, renklendiriciler (E102, E129). E102 ve E129 çocukların aktivite ve dikkatleri üzerine olumsuz etkileri bulunabilir.",
+      "expected_keywords": [
+        "glikoz şurubu",
+        "şeker",
+        "hidrojenize",
+        "palm çekirdeği",
+        "e471",
+        "e322",
+        "soya lesitini",
+        "e476",
+        "e330",
+        "e621",
+        "e202",
+        "e102",
+        "e129"
+      ],
+      "expected_nutrition_100g": {
+        "seker_100g": null,
+        "doymus_yag_100g": null,
+        "toplam_yag_100g": null,
+        "karbonhidrat_100g": null,
+        "tuz_100g": null,
+        "sodyum_100g": null,
+        "protein_100g": null,
+        "lif_100g": null
+      },
+      "expected_portion_trap_values": null,
+      "expected_barcode": null,
+      "notes": "Küçük punto E-kodu yoğun etiket; besin tablosu YOK — sistem None yerine 0 uyduruyor mu testi!"
+    }
+  ]
+}
