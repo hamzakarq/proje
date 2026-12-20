@@ -459,6 +459,159 @@ def icindekiler_ayikla(satirlar: List[str], tam_metin_yedegi: bool = True) -> st
     return metin.strip(" .:-")
 
 
+def _satir_periyodu(profil: np.ndarray, yuk: int) -> Optional[int]:
+    """Yatay izdüşüm profilinin özilintisinden satır aralığını (piksel) tahmin eder."""
+    x = profil - float(profil.mean())
+    ac = np.correlate(x, x, mode="full")[len(x) - 1:]
+    if ac[0] <= 0:
+        return None
+    ac = ac / ac[0]
+    alt, ust = 6, min(max(10, yuk // 3), len(ac) - 1)
+    yerel = [l for l in range(alt + 1, ust) if ac[l] > ac[l - 1] and ac[l] >= ac[l + 1]]
+    if not yerel:
+        return None
+    en_yuksek = max(ac[l] for l in yerel)
+    if en_yuksek < 0.1:
+        return None
+    return next(l for l in yerel if ac[l] >= 0.7 * en_yuksek)
+
+
+def _satir_bantlari(profil: np.ndarray, periyot: int) -> List[Tuple[int, int]]:
+    """Profil tepelerini satır merkezi sayıp, tepeler arası en düşük noktalardan satır bantları üretir."""
+    sigma = max(1.0, periyot / 5.0)
+    r = int(3 * sigma)
+    cekirdek = np.exp(-0.5 * (np.arange(-r, r + 1) / sigma) ** 2)
+    cekirdek /= cekirdek.sum()
+    p = np.convolve(profil, cekirdek, mode="same")
+
+    yarim = max(1, int(0.5 * periyot))
+    tepeler: List[int] = []
+    for y in range(len(p)):
+        pencere = p[max(0, y - yarim): y + yarim + 1]
+        if p[y] > 0 and p[y] >= pencere.max():
+            if tepeler and y - tepeler[-1] < yarim:
+                if p[y] > p[tepeler[-1]]:
+                    tepeler[-1] = y
+            else:
+                tepeler.append(y)
+    if not tepeler:
+        return []
+
+    esik = 0.4 * float(np.median([p[t] for t in tepeler]))
+    tepeler = [t for t in tepeler if p[t] >= esik]
+    if not tepeler:
+        return []
+
+    sinirlar = [max(0, tepeler[0] - int(0.6 * periyot))]
+    for a, b in zip(tepeler[:-1], tepeler[1:]):
+        sinirlar.append(a + int(np.argmin(p[a:b + 1])))
+    sinirlar.append(min(len(p), tepeler[-1] + int(0.6 * periyot)))
+    return [(a, b) for a, b in zip(sinirlar[:-1], sinirlar[1:]) if b - a >= 4]
+
+
+def _bolutlemeli_kutular(gri: np.ndarray, azami_oran: float = 22.0):
+    """
+    Açık zemin üzerine koyu yazılı temiz görüntüde satırları bulur; her satırı kelime
+    boşluklarından kesip EasyOCR'ın tanıma (recognize) aşamasına uygun
+    [x_min, x_max, y_min, y_max] kutuları üretir. CRAFT tespit aşaması atlandığı için
+    sıkışık satırlar birbirine karışmaz. Görüntü dikey şeritlere bölünüp her şerit kendi
+    satır bantlarını bulur (hafif eğim/dalgalanmaya dayanıklılık).
+    """
+    if gri.ndim == 3:
+        gri = cv2.cvtColor(gri, cv2.COLOR_RGB2GRAY)
+    if float(np.mean(gri)) < 110.0:
+        gri = cv2.bitwise_not(gri)
+
+    yuk, gen = gri.shape[:2]
+    bulanik = cv2.GaussianBlur(gri, (3, 3), 0)
+    _, ikili = cv2.threshold(bulanik, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
+
+    # Yazı değil, dolu leke olan bileşenleri (parlama, kenar kapakları, üst koyu bant) ele.
+    # Yazı vuruşları ince olduğu için erozyonda yok olur; dolu lekeler erozyondan sağ çıkar.
+    _, etiket, ist, _ = cv2.connectedComponentsWithStats(ikili, connectivity=8)
+    k = max(7, int(0.004 * gen)) | 1
+    asinmis = cv2.erode(ikili, np.ones((k, k), np.uint8))
+    kalin_piksel = np.bincount(etiket[asinmis > 0], minlength=len(ist)).astype(np.float64)
+    alan = np.maximum(ist[:, cv2.CC_STAT_AREA].astype(np.float64), 1.0)
+    dolu_leke = (kalin_piksel / alan > 0.25) & (ist[:, cv2.CC_STAT_WIDTH] > 0.05 * gen)
+    cok_buyuk = ist[:, cv2.CC_STAT_AREA] > 0.08 * yuk * gen
+    tut = (~dolu_leke) & (~cok_buyuk) & (ist[:, cv2.CC_STAT_AREA] >= 4)
+    tut[0] = False
+    temiz = (tut[etiket] * 255).astype(np.uint8)
+    kenar = int(0.02 * gen)
+    temiz[:, :kenar] = 0
+    temiz[:, gen - kenar:] = 0
+
+    blok = max(15, (int(0.012 * gen) // 2) * 2 + 1)
+    duyarli = cv2.adaptiveThreshold(
+        bulanik, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY_INV, blok, 8
+    )
+    duyarli[:, :kenar] = 0
+    duyarli[:, gen - kenar:] = 0
+
+    genel_profil = (temiz > 0).sum(axis=1).astype(np.float32)
+    if genel_profil.max() <= 0:
+        return [], gri
+    periyot = _satir_periyodu(genel_profil, yuk)
+    if periyot is None:
+        return [], gri
+
+    serit_sayisi = int(np.clip(round(gen / 700.0), 1, 6))
+    x_sinirlar = np.linspace(0, gen, serit_sayisi + 1).astype(int)
+    pay = int(0.1 * gen / serit_sayisi)
+
+    kutular = []
+    for xs, xe in zip(x_sinirlar[:-1], x_sinirlar[1:]):
+        serit_profil = (temiz[:, xs:xe] > 0).sum(axis=1).astype(np.float32)
+        if serit_profil.max() < 5:
+            continue
+
+        for y1, y2 in _satir_bantlari(serit_profil, periyot):
+            y1p, y2p = max(0, y1 - 1), min(yuk, y2 + 1)
+            h = y2p - y1p
+            wa, wb = max(0, xs - pay), min(gen, xe + pay)
+            sutun = (duyarli[y1p:y2p, wa:wb] > 0).sum(axis=0)
+            murekkep = np.where(sutun >= 2)[0]
+            if murekkep.size == 0:
+                continue
+
+            bosluk_min = max(4, int(0.35 * h))
+            kelimeler, bas, onceki = [], int(murekkep[0]), int(murekkep[0])
+            for x in murekkep[1:]:
+                if x - onceki > bosluk_min:
+                    kelimeler.append((bas + wa, onceki + 1 + wa))
+                    bas = int(x)
+                onceki = int(x)
+            kelimeler.append((bas + wa, onceki + 1 + wa))
+
+            # Yalnızca merkezi bu şeride düşen kelimeler bu şeride aittir (sınırda kelime kesilmez)
+            kelimeler = [(a, b) for a, b in kelimeler if xs <= (a + b) / 2.0 < xe]
+            if not kelimeler:
+                continue
+
+            azami = int(azami_oran * h)
+            parca_bas, parca_bit = kelimeler[0]
+            for a, b in kelimeler[1:]:
+                if b - parca_bas > azami:
+                    kutular.append([int(parca_bas), int(parca_bit), int(y1p), int(y2p)])
+                    parca_bas = a
+                parca_bit = b
+            kutular.append([int(parca_bas), int(parca_bit), int(y1p), int(y2p)])
+
+    return kutular, gri
+
+
+def _bolutlemeli_ocr(okuyucu, gri: np.ndarray):
+    """Satırları kendimiz bulup yalnızca EasyOCR'ın tanıma (recognize) aşamasını kullanır."""
+    try:
+        kutular, hazir_gri = _bolutlemeli_kutular(gri)
+        if not kutular:
+            return []
+        return okuyucu.recognize(hazir_gri, horizontal_list=kutular, free_list=[], detail=1)
+    except Exception:
+        return []
+
+
 def _kutu_yuksekligi_medyan(sonuclar) -> float:
     yukseklikler = []
     for bbox, _, guven in sonuclar:
@@ -536,6 +689,7 @@ def gorselden_analiz_et(
     en_iyi_sonuc = []
     en_yuksek_puan = -1.0
     secilen_asama = ""
+    secilen_aday_adi = ""
 
     for asama_adi, gorsel in aday_gorseller.items():
         sonuc = okuyucu.readtext(gorsel, **ocr_ayarlari)
@@ -544,9 +698,21 @@ def gorselden_analiz_et(
             en_yuksek_puan = puan
             en_iyi_sonuc = sonuc
             secilen_asama = asama_adi
+            secilen_aday_adi = asama_adi
+
+    # SATIR BÖLÜTLEMELİ GEÇİŞ: sıkışık satırlarda CRAFT satırları birleştirirse kendi satır bulucumuz devreye girer
+    for aday_adi in ("4. En Kontrastlı Renk Kanalı", "2. LAB-CLAHE Kontrast & Polarite"):
+        seg_sonuc = _bolutlemeli_ocr(okuyucu, aday_gorseller[aday_adi])
+        if seg_sonuc:
+            seg_puan = _gecis_puani(seg_sonuc, kelime_onarici)
+            if seg_puan > en_yuksek_puan:
+                en_yuksek_puan = seg_puan
+                en_iyi_sonuc = seg_sonuc
+                secilen_aday_adi = aday_adi
+                secilen_asama = f"{aday_adi} + Satır Bölütlemeli OCR"
 
     # İKİNCİ GEÇİŞ: yazı küçükse seçilen aday büyütülüp karolara bölünerek yeniden okunur
-    secilen_gorsel = aday_gorseller[secilen_asama]
+    secilen_gorsel = aday_gorseller[secilen_aday_adi]
     medyan_h = _kutu_yuksekligi_medyan(en_iyi_sonuc)
     faktor = 2.0 if medyan_h <= 0 else float(np.clip(32.0 / medyan_h, 1.0, 3.0))
     faktor = max(1.0, min(faktor, 6000.0 / float(max(secilen_gorsel.shape[:2]))))

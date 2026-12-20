@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 import easyocr
 import joblib
@@ -13,6 +14,7 @@ from ocr_okuyucu import (
     besin_tutarlilik_kontrolu,
     gorselden_analiz_et,
 )
+from claude_okuyucu import gorselden_analiz_et_claude
 from ozellik_cikarici import (
     BESIN_KARSILASTIRMA,
     GIRDILER,
@@ -47,6 +49,18 @@ def ocr_ve_sozluk_yukle():
 @st.cache_data
 def havuzu_yukle():
     return pd.read_csv(PROJE_DIZINI / "tam_urun_oneri_havuzu.csv", dtype={"barkod": str})
+
+
+def etiketi_analiz_et(kaynak, motor: str, api_anahtari: str) -> dict:
+    """Seçilen OCR motoruyla etiketi okur; hata olursa arayüzde gösterip durur."""
+    try:
+        if motor.startswith("Claude"):
+            return gorselden_analiz_et_claude(kaynak, api_anahtari)
+        okuyucu, onarici = ocr_ve_sozluk_yukle()
+        return gorselden_analiz_et(kaynak, okuyucu, onarici)
+    except Exception as hata:
+        st.error(f"Etiket okunamadı: {hata}")
+        st.stop()
 
 
 def benzer_saglikli_oneriler_bul(
@@ -175,12 +189,23 @@ with st.sidebar:
             ["Tek Fotoğraf (Hepsi Birlikte)", "İki Ayrı Fotoğraf (İçindekiler + Besin Tablosu)"]
         )
 
+        ocr_motoru = st.radio(
+            "OCR Motoru",
+            ["Claude Vision (önerilen, API anahtarı gerekir)", "Yerel EasyOCR (çevrimdışı)"]
+        )
+        api_anahtari = ""
+        if ocr_motoru.startswith("Claude"):
+            api_anahtari = st.text_input(
+                "Anthropic API Anahtarı",
+                value=os.environ.get("ANTHROPIC_API_KEY", ""),
+                type="password"
+            )
+
         if foto_modu == "Tek Fotoğraf (Hepsi Birlikte)":
             tek_foto = st.file_uploader("Etiket Fotoğrafı Seçin", type=["jpg", "jpeg", "png", "webp"])
             if tek_foto and st.button("Fotoğrafı İşle ve Tara", type="primary", use_container_width=True):
-                with st.spinner("3 aşamalı görüntü işleme ve OCR çalışıyor..."):
-                    okuyucu, onarici = ocr_ve_sozluk_yukle()
-                    sonuc = gorselden_analiz_et(tek_foto, okuyucu, onarici)
+                with st.spinner("Etiket okunuyor (motor: " + ocr_motoru.split(" (")[0] + ")..."):
+                    sonuc = etiketi_analiz_et(tek_foto, ocr_motoru, api_anahtari)
 
                     st.session_state["ocr_secilen_asama"] = sonuc["secilen_asama"]
                     st.session_state["ocr_islenmis_gorseller"] = sonuc["islenmis_gorseller"]
@@ -207,7 +232,7 @@ with st.sidebar:
                         )
                     else:
                         st.session_state["form_barkod"] = sonuc["barkod"] or ""
-                        st.session_state["form_urun_adi"] = Path(tek_foto.name).stem
+                        st.session_state["form_urun_adi"] = sonuc.get("urun_adi") or Path(tek_foto.name).stem
                         st.session_state["form_kategori"] = "Otomatik Tahmin Et"
                         st.session_state["form_icindekiler"] = sonuc["icindekiler"]
                         besin_formunu_guncelle(sonuc["besinler"])
@@ -220,9 +245,8 @@ with st.sidebar:
 
             if (icindekiler_foto or besin_foto) and st.button("Fotoğrafları İşle ve Tara", type="primary", use_container_width=True):
                 with st.spinner("İki fotoğraf ayrı ayrı işleniyor..."):
-                    okuyucu, onarici = ocr_ve_sozluk_yukle()
-                    sonuc_ic = gorselden_analiz_et(icindekiler_foto, okuyucu, onarici) if icindekiler_foto else None
-                    sonuc_besin = gorselden_analiz_et(besin_foto, okuyucu, onarici) if besin_foto else None
+                    sonuc_ic = etiketi_analiz_et(icindekiler_foto, ocr_motoru, api_anahtari) if icindekiler_foto else None
+                    sonuc_besin = etiketi_analiz_et(besin_foto, ocr_motoru, api_anahtari) if besin_foto else None
 
                     birlesik_gorseller = {}
                     if sonuc_ic:
@@ -302,7 +326,7 @@ if st.session_state["ocr_islenmis_gorseller"]:
                 st.image(img_arr, caption=baslik, use_container_width=True)
 
 if st.session_state["ocr_duzeltmeler"] or st.session_state["ocr_ham_metin"]:
-    with st.expander("Akıllı Kelime Onarımı ve Ham OCR Detayı"):
+    with st.expander("Akıllı Kelime Onarımı ve Ham OCR Detayı", expanded=True):
         if st.session_state["ocr_duzeltmeler"]:
             duzeltme_metni = ", ".join([f"`{eski}` → **{yeni}**" for eski, yeni in st.session_state["ocr_duzeltmeler"]])
             st.markdown(f"**Gıda Sözlüğü ile Onarılan Kelimeler:** {duzeltme_metni}")
