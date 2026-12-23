@@ -1,0 +1,317 @@
+[
+  {
+    "id": "8690504270591",
+    "sinif": "Normal",
+    "urun_adi": "coco pops",
+    "barkod": "8690504270591",
+    "marka": "Kellogg's",
+    "kategori": "Kahvaltılık Gevrek",
+    "icindekiler": "MISIT Unu (%65), Şeker, Yağı Azaltılmış Kakao Tozu, Buğday Unu (%4,2), Bitter Çikolata (9%3,9)(Şeker, Kakao kitlesi, Kakao yağı, Kakao kuru maddesi en az %40'dr), Aroma veridi (vanilya), Bitkisel yağ (palm), Tuz, Kabartıca (sodyum hidrojen karbonat), Glukoz Şurubu, Vitaminler (Niasin, Tiamin (Vitamin B1), Vitamin B6, Folik Asit, Riboflavin (Vitamin B2), Vitamin B12), Mineraller (Kalsiyum, Demir) Eser miktarda süt ve süt ürünleri, badem, findik, antep fistiğı ve soya ürünleri içerebilir.",
+    "besin_100g": {
+      "seker_100g": 29.0,
+      "doymus_yag_100g": 1.6,
+      "toplam_yag_100g": 3.3,
+      "karbonhidrat_100g": 83.0,
+      "tuz_100g": 0.58,
+      "sodyum_100g": 0.23199999999999998,
+      "protein_100g": 6.0,
+      "lif_100g": 3.1
+    },
+    "butuncul_risk_skoru": 59.7,
+    "tahmini_risk_yuzde": 91.6
+  },
+  {
+    "id": "8691316523158",
+    "sinif": "Normal",
+    "urun_adi": "Çilekli Probiyotik Yoğurt",
+    "barkod": "8691316523158",
+    "marka": "Eker",
+    "kategori": "Probiotic Yogurts",
+    "icindekiler": "pastörize ve homojenize inek _sütü_, çilek preparatı 15%, çilek 40%, şeker, kıvam arttırıcılar (modifiye nişasta,karagenan), doğal aroma verici (çilek), asitlik düzenleyiciler (strik asit,trisodyum sitrat), siyah havuç suyu konsantresi, yoğurt kültürü ve probiyotik bakteri. bifido bacterium 1x10 kob/g. Son üründe meyve oranı en az %6dır. Şeker ilave edilmiştir.",
+    "besin_100g": {
+      "seker_100g": 8.1,
+      "doymus_yag_100g": 1.3,
+      "toplam_yag_100g": 1.9,
+      "karbonhidrat_100g": 11.5,
+      "tuz_100g": 0.1,
+      "sodyum_100g": 0.04,
+      "protein_100g": 3.7,
+      "lif_100g": 0.0
+    },
+    "butuncul_risk_skoru": 51.57,
+    "tahmini_risk_yuzde": 18.2
+  },
+  {
+    "id": "8695876206278",
+    "sinif": "Normal",
+    "urun_adi": "Yer Fıstıklı Bar",
+    "barkod": "8695876206278",
+    "marka": "Peyman Bahçeden",
+    "kategori": "Bisküvi ve Kek",
+    "icindekiler": "YER FISTIĞI %30, ŞEKER, YULAF (GLUTEN), PİRİNÇ PATLAĞI (GLUTEN), KURU ÜZÜM (ÜZÜM, KORUYUCU (SODYUM METABİSÜLFİT E223 (KÜKÜRT DİOKSİT E220 içerir)), ASİTLİK DÜZENLEYİCİ (SİTRİK ASİT E330)",
+    "besin_100g": {
+      "seker_100g": 43.0,
+      "doymus_yag_100g": 3.4,
+      "toplam_yag_100g": 19.0,
+      "karbonhidrat_100g": 51.0,
+      "tuz_100g": 0.0975,
+      "sodyum_100g": 0.039,
+      "protein_100g": 14.0,
+      "lif_100g": 5.4
+    },
+    "butuncul_risk_skoru": 58.18,
+    "tahmini_risk_yuzde": 92.5
+  },
+  {
+    "id": "8683655363861",
+    "sinif": "Normal",
+    "urun_adi": "Badem & Ananaslı Meyve Bar",
+    "barkod": "8683655363861",
+    "marka": "Zühre Ana",
+    "kategori": "Bisküvi ve Kek",
+    "icindekiler": "Hurma püresi, kurutulmuş ananas %15, _badem_ %10, _fındık_, doğal tropik meyve aroması, bromelain, vitamin D3",
+    "besin_100g": {
+      "seker_100g": 51.5,
+      "doymus_yag_100g": 1.0,
+      "toplam_yag_100g": 6.5,
+      "karbonhidrat_100g": 62.0,
+      "tuz_100g": 0.001,
+      "sodyum_100g": 0.0004,
+      "protein_100g": 5.8,
+      "lif_100g": 7.0
+    },
+    "butuncul_risk_skoru": 54.55,
+    "tahmini_risk_yuzde": 12.8
+  },
+  {
+    "id": "8690526397634",
+    "sinif": "Normal",
+    "urun_adi": "kajun baharatlı lifalif",
+    "barkod": "8690526397634",
+    "marka": "Eti",
+    "kategori": "Bisküvi ve Kek",
+    "icindekiler": "FELLAS AN BAHARATU TUZLU YULAF BAY-kindekler Talef Eamesi (Gluten) hday Gevreği (Gluten) Shise agar pick, Zeytinga Fer Fist 38 Rem Huma Badem 1, Kn Bal, Tereyağ (Süt Ürini), Famerte Al Tom (de Domates Salas Peynir Alt Says Tory (Süt Ürün Mor UA Marat 908 Tak Kami Biber Ao farmor Biber Karabiber Kekik, Fesleğen Sanmak Solan Toru Kipnis, Tur 97 Sanmak ons Eser miktarda Fandi, Antep Fest ve Kaja Fest bille ...bu kadar! Tye'de t Kad No: 1529067 8 690526 397634 Net: 30ge TRANS YA ICERMEZ neve Besin e 100 Enego (Real) NO 19 Daymay Word (4 Karbonhidrat ( Şekerler g Protein (",
+    "besin_100g": {
+      "seker_100g": 7.1,
+      "doymus_yag_100g": 4.0,
+      "toplam_yag_100g": 23.0,
+      "karbonhidrat_100g": 45.0,
+      "tuz_100g": 1.18,
+      "sodyum_100g": 0.472,
+      "protein_100g": 17.0,
+      "lif_100g": 6.6
+    },
+    "butuncul_risk_skoru": 59.75,
+    "tahmini_risk_yuzde": 54.7
+  },
+  {
+    "id": "8691375603341",
+    "sinif": "Riskli",
+    "urun_adi": "Sürmix Peynirli Çikolatalı Sürme",
+    "barkod": "8691375603341",
+    "marka": "Ülker",
+    "kategori": "Peynir",
+    "icindekiler": "Bitkisel yağlar (değişen miktarlarda palm, ayçiçek, pamuk, kanola), _peynir_ %25, su, şeker, yağı azaltılmış kakao tozu %6, _sütlü_ çikolata %1,5 (_soya_ ürünü içerir), koruyucu (potasyum sorbat), kıvam arttırıcı (ksantan gam), asitlik düzenleyici (sitrik asit), aroma vericiler, vitaminler (A, E, D)",
+    "besin_100g": {
+      "seker_100g": 20.0,
+      "doymus_yag_100g": 16.0,
+      "toplam_yag_100g": 31.0,
+      "karbonhidrat_100g": 21.0,
+      "tuz_100g": 0.5,
+      "sodyum_100g": 0.2,
+      "protein_100g": 5.0,
+      "lif_100g": 2.0
+    },
+    "butuncul_risk_skoru": 72.58,
+    "tahmini_risk_yuzde": 95.2
+  },
+  {
+    "id": "8681506020574",
+    "sinif": "Riskli",
+    "urun_adi": "Tube Original Sade Patates Çerezi",
+    "barkod": "8681506020574",
+    "marka": "Cipso",
+    "kategori": "Potatoes",
+    "icindekiler": "Kurutulmuş patates, bitkisel sıvı yağ (palm olein yağı), nişastalar (_buğday_ (_gluten_ içerir), mısır, tapyoka), stabilizör (asetillendirilmiş dinişasta adipat), tuz, maltodekstrin, pirinç unu, emülgatörler (yağ asitlerinin mono ve digliseritleri, _soya_ lesitini), mısır unu, şeker, antioksidanlar (sodyum askorbat, biberiye ekstraktı, _sodyum metabisülfit_), asitlik düzenleyici (sitrik asit), renklendiriciler (annatto norbiksin, paprika ekstraktı)",
+    "besin_100g": {
+      "seker_100g": 0.4,
+      "doymus_yag_100g": 14.0,
+      "toplam_yag_100g": 30.0,
+      "karbonhidrat_100g": 58.0,
+      "tuz_100g": 1.5,
+      "sodyum_100g": 0.6,
+      "protein_100g": 4.7,
+      "lif_100g": 1.9
+    },
+    "butuncul_risk_skoru": 76.21,
+    "tahmini_risk_yuzde": 99.6
+  },
+  {
+    "id": "8690880076473",
+    "sinif": "Riskli",
+    "urun_adi": "9 Kat Tat Rulokat Fındıklı Rulo Gofret",
+    "barkod": "8690880076473",
+    "marka": "Ülker",
+    "kategori": "Bisküvi ve Kek",
+    "icindekiler": "Şeker, bitkisel yağlar (palm), _buğday_ unu, _fındık_ püresi %4, tam yağlı _süt_ tozu, yağsız _süt_ tozu, peyniraltı suyu tozu (_süt_), albümin (_yumurta_), emülgatör (_soya_ lesitini), yağı azaltılmış kakao tozu, tuz, _buğday_ proteini, aroma vericiler",
+    "besin_100g": {
+      "seker_100g": 42.0,
+      "doymus_yag_100g": 12.0,
+      "toplam_yag_100g": 24.0,
+      "karbonhidrat_100g": 63.0,
+      "tuz_100g": 0.38,
+      "sodyum_100g": 0.152,
+      "protein_100g": 6.8,
+      "lif_100g": 2.8
+    },
+    "butuncul_risk_skoru": 80.0,
+    "tahmini_risk_yuzde": 98.6
+  },
+  {
+    "id": "8690120150543",
+    "sinif": "Riskli",
+    "urun_adi": "Bol Sütlü Çikolata",
+    "barkod": "8690120150543",
+    "marka": "Torku",
+    "kategori": "Çikolata Ürünleri",
+    "icindekiler": "Şeker, yağlı _süt_ tozu %21, kakao yağı, kakao kitlesi, sade yağ (_süt_ ürünü), emülgatörler (amonyum fosfatidleri, ayçiçek lesitini, poligliserol polirisinoleat), tuz, aroma verici (vanilin). Toplam kakao kuru maddesi en az %25",
+    "besin_100g": {
+      "seker_100g": 47.7,
+      "doymus_yag_100g": 18.6,
+      "toplam_yag_100g": 32.2,
+      "karbonhidrat_100g": 53.5,
+      "tuz_100g": 0.4,
+      "sodyum_100g": 0.0,
+      "protein_100g": 8.7,
+      "lif_100g": 2.4
+    },
+    "butuncul_risk_skoru": 81.82,
+    "tahmini_risk_yuzde": 99.2
+  },
+  {
+    "id": "8690526070100",
+    "sinif": "Riskli",
+    "urun_adi": "crax sticks",
+    "barkod": "8690526070100",
+    "marka": "Crax",
+    "kategori": "Ekmek",
+    "icindekiler": "_Buğday_ unu (_gluten_ içerir), bitkisel yağlar (palm, ayçiçek, pamuk, kanola), tuz, invert şeker şurubu, asitlik düzenleyici (sodyum hidroksit), emülgatör (yağ asitlerinin mono ve digliseritlerinin mono ve diasetil tartarik asit esterleri), yaş maya, un işlem maddesi (_sodyum metabisülfit_)",
+    "besin_100g": {
+      "seker_100g": 7.6,
+      "doymus_yag_100g": 11.2,
+      "toplam_yag_100g": 21.9,
+      "karbonhidrat_100g": 57.1,
+      "tuz_100g": 2.7,
+      "sodyum_100g": 1.08,
+      "protein_100g": 7.9,
+      "lif_100g": 3.4
+    },
+    "butuncul_risk_skoru": 80.0,
+    "tahmini_risk_yuzde": 97.3
+  },
+  {
+    "id": "8691316520287",
+    "sinif": "Saglikli",
+    "urun_adi": "Tam Yağlı Yoğurt",
+    "barkod": "8691316520287",
+    "marka": "Eker",
+    "kategori": "Süt ve Yoğurt",
+    "icindekiler": "Pastörize ve homojenize inek sütü, yoğurt kültürü",
+    "besin_100g": {
+      "seker_100g": 3.0,
+      "doymus_yag_100g": 1.15,
+      "toplam_yag_100g": 1.9,
+      "karbonhidrat_100g": 3.0,
+      "tuz_100g": 0.0,
+      "sodyum_100g": 0.0,
+      "protein_100g": 1.9,
+      "lif_100g": 0.0
+    },
+    "butuncul_risk_skoru": 29.09,
+    "tahmini_risk_yuzde": 6.0
+  },
+  {
+    "id": "8699118008293",
+    "sinif": "Saglikli",
+    "urun_adi": "Kepekli Galeta",
+    "barkod": "8699118008293",
+    "marka": "Nimet",
+    "kategori": "Ekmek",
+    "icindekiler": "_Buğday_ unu, su, şeker, _buğday_ kepeği, bitkisel margarin (palm yağı), maya, tuz, malt, antioksidan (askorbik asit), enzimler",
+    "besin_100g": {
+      "seker_100g": 2.3,
+      "doymus_yag_100g": 3.4,
+      "toplam_yag_100g": 4.7,
+      "karbonhidrat_100g": 75.4,
+      "tuz_100g": 0.9,
+      "sodyum_100g": 0.36,
+      "protein_100g": 11.3,
+      "lif_100g": 3.3
+    },
+    "butuncul_risk_skoru": 44.95,
+    "tahmini_risk_yuzde": 22.2
+  },
+  {
+    "id": "8684207695027",
+    "sinif": "Saglikli",
+    "urun_adi": "Yer Fıstığı ve Kakaolu Meyve Bar",
+    "barkod": "8684207695027",
+    "marka": "Fellas",
+    "kategori": "Bisküvi ve Kek",
+    "icindekiler": "Hurma, _yer fıstığı_ %18,7, pirinç unu, nohut unu, hurma suyu, kakao kitlesi %2 (kakao yağı, kakao tozu), kakao tozu %1, hindiba kökü lifi (inülin), doğal aroma verici %0,1.",
+    "besin_100g": {
+      "seker_100g": 22.0,
+      "doymus_yag_100g": 1.7,
+      "toplam_yag_100g": 9.4,
+      "karbonhidrat_100g": 61.0,
+      "tuz_100g": 0.08,
+      "sodyum_100g": 0.032,
+      "protein_100g": 11.0,
+      "lif_100g": 7.9
+    },
+    "butuncul_risk_skoru": 36.36,
+    "tahmini_risk_yuzde": 1.9
+  },
+  {
+    "id": "8691440308935",
+    "sinif": "Saglikli",
+    "urun_adi": "Duru Osmancık Rice 2 kg",
+    "barkod": "8691440308935",
+    "marka": "Duru",
+    "kategori": "Tahıl ve Makarna",
+    "icindekiler": "Osmancık rice",
+    "besin_100g": {
+      "seker_100g": 0.0,
+      "doymus_yag_100g": 0.2,
+      "toplam_yag_100g": 1.4,
+      "karbonhidrat_100g": 75.2,
+      "tuz_100g": 0.1,
+      "sodyum_100g": 0.04,
+      "protein_100g": 7.2,
+      "lif_100g": 1.7
+    },
+    "butuncul_risk_skoru": 25.45,
+    "tahmini_risk_yuzde": 4.1
+  },
+  {
+    "id": "8690635030323",
+    "sinif": "Saglikli",
+    "urun_adi": "Tomato Paste",
+    "barkod": "8690635030323",
+    "marka": "tat",
+    "kategori": "Soslar",
+    "icindekiler": "Tomato, Brix 28-30% / Ingredients: Tomates, Produced by/Fabricante/S: TAT GIDA SANAYİ A.Ş. Mustafakemalpaşa işletmesi, Tat Kavaklı Mahallesi, Tat Konserve Küme Ever Mevkii, No:10 Tatkavaklı Mustafakemalpaşa-Bursa İşletme Kayıt No Mustafakemalpaşa (MKP): TR-16-K-000470 Karacabey işletmesi, Tavşanlı Mahallesi, Camandıra Mevkii No:7/1 Karacabey/Bursa İşletme Kayıt No Karacabey (KCB):TR-16-K-000500 Torbalı işletmesi, Subaşı İsmet Paşa Mahallesi 219 Sokak No:1 Torbal/Izmir",
+    "besin_100g": {
+      "seker_100g": 0.0,
+      "doymus_yag_100g": 0.0,
+      "toplam_yag_100g": 0.6,
+      "karbonhidrat_100g": 22.68,
+      "tuz_100g": 0.0,
+      "sodyum_100g": 0.0,
+      "protein_100g": 3.82,
+      "lif_100g": 3.3
+    },
+    "butuncul_risk_skoru": 23.64,
+    "tahmini_risk_yuzde": 6.0
+  }
+]

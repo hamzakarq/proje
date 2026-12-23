@@ -1,0 +1,64 @@
+==========================================================================================
+SORU A: ocr_okuyucu.py ve app.py ayni anda 2 gorsel (icindekiler + besin) alip cikisini birlestirebiliyor mu?
+==========================================================================================
+
+1) tek-gorsel imza (ocr_okuyucu.py:737):
+AST ocr_okuyucu.py:737 def gorselden_analiz_et(goruntu_kaynagi, okuyucu, kelime_onarici=<default>)
+   Sonuc: tek goruntu_kaynagi alir; tek gorsel davranisidir.
+
+2) app.py iki-fotograf dalini (yaklasik 247-293) + birlestirme (273-291):
+--- app.py iki-fotograf dali app.py:247-293 ---
+ 247:         else:
+ 248:             icindekiler_foto = st.file_uploader("1. Fotoğraf: İçindekiler Kısmı", type=["jpg", "jpeg", "png", "webp"], key="f_ic")
+ 249:             besin_foto = st.file_uploader("2. Fotoğraf: Besin Değerleri Tablosu", type=["jpg", "jpeg", "png", "webp"], key="f_besin")
+ 250: 
+ 251:             if (icindekiler_foto or besin_foto) and st.button("Fotoğrafları İşle ve Tara", type="primary", use_container_width=True):
+ 252:                 with st.spinner("İki fotoğraf ayrı ayrı işleniyor..."):
+ 253:                     sonuc_ic = etiketi_analiz_et(icindekiler_foto, ocr_motoru, api_anahtari) if icindekiler_foto else None
+ 254:                     sonuc_besin = etiketi_analiz_et(besin_foto, ocr_motoru, api_anahtari) if besin_foto else None
+ 255: 
+ 256:                     birlesik_gorseller = {}
+ 257:                     if sonuc_ic:
+ 258:                         for k, v in sonuc_ic["islenmis_gorseller"].items():
+ 259:                             birlesik_gorseller[f"[İçindekiler] {k}"] = v
+ 260:                     if sonuc_besin:
+ 261:                         for k, v in sonuc_besin["islenmis_gorseller"].items():
+ 262:                             birlesik_gorseller[f"[Besin Tablosu] {k}"] = v
+ 263: 
+ 264:                     st.session_state["ocr_islenmis_gorseller"] = birlesik_gorseller
+ 265:                     st.session_state["ocr_secilen_asama"] = (
+ 266:                         f"İçindekiler: {sonuc_ic['secilen_asama']}" if sonuc_ic else ""
+ 267:                     ) + (
+ 268:                         f" | Besin: {sonuc_besin['secilen_asama']}" if sonuc_besin else ""
+ 269:                     )
+ 270:                     st.session_state["ocr_duzeltmeler"] = sonuc_ic["duzeltmeler"] if sonuc_ic else []
+ 271:                     st.session_state["ocr_barkod_bilgisi"] = ""
+ 272: 
+ 273:                     ham_satirlar = []
+ 274:                     if sonuc_ic:
+ 275:                         ham_satirlar.extend(sonuc_ic["satirlar"])
+ 276:                     if sonuc_besin:
+ 277:                         ham_satirlar.append("--- BESİN TABLOSU ---")
+ 278:                         ham_satirlar.extend(sonuc_besin["satirlar"])
+ 279:                     st.session_state["ocr_ham_metin"] = "\n".join(ham_satirlar)
+ 280: 
+ 281:                     st.session_state["form_barkod"] = ""
+ 282:                     st.session_state["form_urun_adi"] = Path(icindekiler_foto.name).stem if icindekiler_foto else "Taranan Ürün"
+ 283:                     st.session_state["form_kategori"] = "Otomatik Tahmin Et"
+ 284:                     st.session_state["form_icindekiler"] = sonuc_ic["icindekiler"] if sonuc_ic else ""
+ 285: 
+ 286:                     aktif_besin_sonucu = sonuc_besin if sonuc_besin else sonuc_ic
+ 287:                     if aktif_besin_sonucu:
+ 288:                         besin_formunu_guncelle(aktif_besin_sonucu["besinler"])
+ 289:                         st.session_state["ocr_tutarlilik_uyarilari"] = aktif_besin_sonucu["tutarlilik_uyarilari"]
+ 290:                     else:
+ 291:                         st.session_state["ocr_tutarlilik_uyarilari"] = []
+ 292: 
+ 293:                 st.success("İki fotoğraf da işlendi! Sağdaki tablodan doğruluğunu kontrol edin.")
+
+
+3) AST / inspection ile fonksiyon arz ve dal varligi kaniti:
+   app.py 'else' dali (Iki Ayrı Fotoğraf) mevcut: satir 247-293.
+   ocr_okuyucu.gorselden_analiz_et tek-gorsel imzali: satir 737.
+
+4) Tek gorsel cagrisiyla GERCEK CIKTI (eval_set/01_tr_icindekiler_temiz.png, EasyOCR .venv):
